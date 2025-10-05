@@ -1,0 +1,29 @@
+{"years":["2024","2025","2026","2027", "2028"],
+"dimsPPTD":[
+     {"name": "Mens"     , "maturityCurrent": 0, "maturityAmbition":3}
+    ,{"name": "Proces"   , "maturityCurrent": 2, "maturityAmbition":3}
+    ,{"name": "Technologie"      , "maturityCurrent": 0, "maturityAmbition":3}
+    ,{"name": "Data"            , "maturityCurrent": 1, "maturityAmbition":3}
+],
+"projects":[
+     {"number":1,"name":"Modern Data Platform","status":"completed","cx":788,"cy":595.1840209960938,"dim":"Data Architecture","descr":"Modern data platform"},
+    {"number":5,"name":"Sustainability Reporting","cx":585,"cy":86.18402099609375,"dim":"Service Governance","descr":"Project 1","status":"future"},
+    {"number":7,"name":"Development Process","cx":469,"cy":374.4444580078125,"dim":"Service Governance","descr":"Project 1","status":"future"},
+    {"number":9,"name":"Business Glossary","status":"future","cx":821,"cy":426.18402099609375,"dim":"Data Architecture","descr":"Create Enterprise Data Layer"},
+    {"number":8,"name":"Data Ownership","cx":816,"cy":500.18402099609375,"dim":"Data Management","descr":"Data Ownership","status":"future"},
+    {"number":10,"name":"Data Quality Monitoring","cx":867,"cy":324.5173645019531,"dim":"Data Management","descr":"Project 1","status":"future"}
+]
+,
+"dims":
+[
+        {"name": "Data Management"     , "maturityCurrent": 0, "maturityAmbition":3}
+    ,{"name": "Compliance"        , "maturityCurrent": 0, "maturityAmbition":3}
+    ,{"name": "Architecture"       , "maturityCurrent": 0, "maturityAmbition":4}
+    ,{"name": "Analytic Capabilities"       , "maturityCurrent": 0, "maturityAmbition":4}
+    ,{"name": "Technology"       , "maturityCurrent": 0, "maturityAmbition":4}
+
+
+],
+"yearsMaturity":["0-Absent","1-Initial","2-Managed","3-Defined","4-Measured", "5-Optimizing"]
+
+}   

@@ -1,0 +1,69 @@
+    {
+        "nodes": [
+            {
+                "name": "Produktie Data"
+            },
+            {
+                "name": "Anonimiseren"
+            },
+            {
+                "name": "Pseudonimiseren"
+            },
+            {
+                "name": "Test Data"
+            },
+            {
+                "name": "Synthetische Data"
+            },
+            {
+                "name": "Test Data obv Produktie Statistieken"
+            },
+            {
+                "name": "Test Data niet obv Produktie Statistieken"
+            }
+        ]
+  ,
+        "links": [
+            {
+                "source": "Produktie Data",
+                "target": "Anonimiseren",
+                "value": 20
+            },
+            {
+                "source": "Produktie Data",
+                "target": "Pseudonimiseren",
+                "value": 27
+            },
+            {
+                "source": "Anonimiseren",
+                "target": "Test Data",
+                "value": 85
+            },
+            {
+                "source": "Pseudonimiseren",
+                "target": "Test Data",
+                "value": 52
+            },
+            {
+                "source": "Synthetische Data",
+                "target": "Test Data obv Produktie Statistieken",
+                "value": 45
+            },
+            {
+                "source": "Synthetische Data",
+                "target": "Test Data niet obv Produktie Statistieken",
+                "value": 52
+            },
+            {
+                "source": "Test Data obv Produktie Statistieken",
+                "target": "Test Data",
+                "value": 86
+            },
+            {
+                "source": "Test Data niet obv Produktie Statistieken",
+                "target": "Test Data",
+                "value": 82
+            }
+        ],
+        "errors": []
+    }

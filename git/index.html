@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        .lane { stroke: #eee; stroke-width: 2; }
+        .node { cursor: pointer; }
+        .master { fill: #ff6b6b; }
+        .develop { fill: #4ecdc4; }
+        .feature { fill: #45b7d1; }
+        .pr-label { font-size: 10px; fill: #666; }
+    </style>
+</head>
+<body>
+    <div id="gitflow-chart"></div>
+
+<script>
+const width = 800, height = 600;
+const laneHeight = 80;
+const commitSpacing = 100;
+
+const data = {
+    branches: [
+        { name: 'master', order: 0 },
+        { name: 'develop', order: 1 },
+        { name: 'feature/1', order: 2 },
+        { name: 'feature/2', order: 3 }
+    ],
+    
+    commits: [
+        // Master branch
+        { id: 'm1', branch: 'master', type: 'commit', x: 1 },
+        { id: 'm2', branch: 'master', type: 'pr', x: 4 },
+        
+        // Develop branch
+        { id: 'd1', branch: 'develop', type: 'commit', x: 1 },
+        { id: 'd2', branch: 'develop', type: 'commit', x: 2 },
+        { id: 'd3', branch: 'develop', type: 'pr', x: 4 },
+        
+        // Feature branches
+        { id: 'f1a', branch: 'feature/1', type: 'commit', x: 2 },
+        { id: 'f1b', branch: 'feature/1', type: 'pr', x: 3 },
+        
+        { id: 'f2a', branch: 'feature/2', type: 'commit', x: 2 },
+        { id: 'f2b', branch: 'feature/2', type: 'pr', x: 3 }
+    ],
+    
+    links: [
+        // Feature merges
+        { source: 'f1b', target: 'd2' },
+        { source: 'f2b', target: 'd2' },
+        
+        // Release merge
+        { source: 'd3', target: 'm2' }
+    ]
+};
+
+const svg = d3.select("#gitflow-chart")
+    .append("svg")
+    .attr("width", width)
+    .attr("height", height);
+
+// Create lanes
+svg.selectAll(".lane")
+    .data(data.branches)
+    .enter()
+    .append("rect")
+    .attr("class", "lane")
+    .attr("y", d => d.order * laneHeight + 30)
+    .attr("width", width)
+    .attr("height", 1);
+
+// Create commits
+const nodes = svg.selectAll(".node")
+    .data(data.commits)
+    .enter()
+    .append("circle")
+    .attr("class", d => `node ${d.branch.split('/')[0]}`)
+    .attr("cx", d => d.x * commitSpacing)
+    .attr("cy", d => data.branches.find(b => b.name === d.branch).order * laneHeight + 30)
+    .attr("r", 6);
+
+// Create links
+const linkPaths = svg.selectAll(".link")
+    .data(data.links)
+    .enter()
+    .append("path")
+    .attr("d", d => {
+        const source = data.commits.find(c => c.id === d.source);
+        const target = data.commits.find(c => c.id === d.target);
+        return `M ${source.x * commitSpacing},${getY(source)} 
+                C ${(source.x + 1) * commitSpacing},${getY(source)}
+                  ${target.x * commitSpacing - 50},${getY(target)}
+                  ${target.x * commitSpacing},${getY(target)}`;
+    })
+    .attr("fill", "none")
+    .attr("stroke", "#999")
+    .attr("stroke-width", 1.5);
+
+// Add PR labels
+svg.selectAll(".pr-label")
+    .data(data.commits.filter(d => d.type === 'pr'))
+    .enter()
+    .append("text")
+    .text("PR")
+    .attr("class", "pr-label")
+    .attr("x", d => d.x * commitSpacing + 10)
+    .attr("y", d => getY(d) + 5);
+
+function getY(commit) {
+    return data.branches.find(b => b.name === commit.branch).order * laneHeight + 30;
+}
+</script>
+</body>
+</html>
